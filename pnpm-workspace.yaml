@@ -35,7 +35,7 @@ catalog:
   '@typechain/ethers-v6': 0.5.1
   '@types/jest': 30.0.0
   '@types/yargs': 17.0.35
-  axios: 1.18.1
+  axios: 1.21.0
   dotenv: 17.4.2
   eslint: 9.39.4
   ethers: 6.17.0
@@ -80,11 +80,22 @@ ignoredBuiltDependencies:
 
 minimumReleaseAge: 4320
 
+# Reviewed security releases; retain the age gate for every other package.
+minimumReleaseAgeExclude:
+  - axios@1.21.0
+  - cross-spawn@6.0.8
+  - cross-spawn@7.1.1
+  - ws@6.2.7
+  - ws@7.5.14
+  - ws@8.23.0
+
 onlyBuiltDependencies:
   # Required by contracts/ blob tests; additions to this allowlist need security review.
   - c-kzg
 
 overrides:
+  'cross-spawn@>=6.0.0 <6.0.8': '6.0.8'
+  'cross-spawn@>=7.0.0 <7.1.1': '7.1.1'
   '@babel/core@7.29.0': '7.29.7'
   '@babel/plugin-transform-modules-systemjs@>=7.12.0 <=7.29.3': '7.29.4'
   '@hono/node-server@<1.19.13': '1.19.13'
@@ -94,7 +105,7 @@ overrides:
   axios@<0.30.0: ">=0.30.0"
   axios@<=0.30.2: ">=0.30.3"
   axios@>=0.8.1 <0.28.0: ">=0.28.0"
-  axios@>=1.0.0 <1.16.0: '1.16.0'
+  axios@>=1.0.0 <1.21.0: '1.21.0'
   bn.js@<4.12.3: ">=4.12.3"
   brace-expansion@<1.1.13: '1.1.13'
   brace-expansion@>=2.0.0 <2.0.3: '2.0.3'
@@ -140,9 +151,9 @@ overrides:
   undici: "6.27.0"
   uuid@<11.1.1: '11.1.1'
   valibot@>=0.31.0 <1.2.0: ">=1.2.0"
-  ws@>=6.0.0 <6.2.4: '6.2.4'
-  ws@>=7.0.0 <7.5.11: '7.5.11'
-  ws@>=8.0.0 <8.21.0: '8.21.0'
+  ws@>=6.0.0 <6.2.7: '6.2.7'
+  ws@>=7.0.0 <7.5.14: '7.5.14'
+  ws@>=8.0.0 <8.23.0: '8.23.0'
   xml2js@<0.5.0: ">=0.5.0"
   yaml@>=1.0.0 <1.10.3: '1.10.3'
   zod: "4.4.3"
